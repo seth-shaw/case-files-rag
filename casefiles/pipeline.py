@@ -91,6 +91,15 @@ SUPPORTED_SUFFIXES = {".pdf"}
 DEFAULT_DATA_DIR = Path("casefile-data")
 
 
+def _is_source_pdf(path: Path) -> bool:
+    """Return whether a file is a PDF, excluding macOS metadata sidecars."""
+    return (
+        path.is_file()
+        and path.suffix.lower() in SUPPORTED_SUFFIXES
+        and not path.name.startswith("._")
+    )
+
+
 def _post_json(base_url: str, route: str, payload: dict[str, Any]) -> dict[str, Any]:
     url = f"{base_url.rstrip('/')}{route}"
     request = urllib.request.Request(
@@ -182,7 +191,7 @@ def ingest(
     data_dir = data_dir.expanduser().resolve()
     files = sorted(
         path for path in source_dir.rglob("*")
-        if path.is_file() and path.suffix.lower() in SUPPORTED_SUFFIXES
+        if _is_source_pdf(path)
     )
     total = len(files)
     print(f"Found {total} PDF{'s' if total != 1 else ''} in {source_dir}")
@@ -344,7 +353,7 @@ def ingest(
         live_ids = {
             _source_id(path.relative_to(source_dir).as_posix())
             for path in source_dir.rglob("*")
-            if path.is_file() and path.suffix.lower() in SUPPORTED_SUFFIXES
+            if _is_source_pdf(path)
         }
         for row in manifest.sources():
             if row["source_id"] not in live_ids:
