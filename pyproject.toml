@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "casefiles-rag"
+version = "0.1.0"
+description = "Local search and question answering for PDF case files"
+requires-python = ">=3.10"
+dependencies = [
+    "chromadb>=1.0,<2",
+    "docling>=2.0,<3",
+]
+
+[project.optional-dependencies]
+lint = ["pylint>=3.0"]
+
+[project.scripts]
+casefiles = "casefiles.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["casefiles*"]
