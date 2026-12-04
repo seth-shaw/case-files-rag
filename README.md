@@ -2,6 +2,8 @@
 
 A local command-line tool for indexing PDF case files and asking questions with citations back to the source filename and page. PDFs are processed with Docling, embeddings and answers are generated through Ollama, and vectors are stored in a local Chroma database. A SQLite FTS index complements vector retrieval for exact names and legal terms.
 
+This code was generated with OpenAI Codex, powered by GPT-6.
+
 ## Setup
 
 Requires `uv` and a running Ollama installation. Install `uv` using the [official instructions](https://docs.astral.sh/uv/getting-started/installation/). The project pins Python 3.12 in `.python-version`; `uv` installs it if needed and creates the project environment.
