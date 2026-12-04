@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.casefiles-data/
+casefile-data/
+tests/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.egg-info/
+.DS_Store
